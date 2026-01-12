@@ -1,67 +1,73 @@
-import { useState } from "react";
-import "./Signup.css";
+import React, { useState } from "react";
+import "./LoginSignup.css";
+import { FaEye, FaEyeSlash, FaGithub } from "react-icons/fa";
+import { FcGoogle } from "react-icons/fc";
 
-function Signup() {
-  const [isLogin, setIsLogin] = useState(false);
+const LoginSignup = () => {
+  const [isLogin, setIsLogin] = useState(true);
+  const [showPassword, setShowPassword] = useState(false);
 
   return (
     <div className="container">
-      {/* LEFT */}
+      {/* LEFT SIDE */}
       <div className="left">
-        <div className="circle one"></div>
-        <div className="circle two"></div>
+        <h1>Hello Jammy 👋</h1>
+        <p>
+          {isLogin
+            ? "Login to continue your journey with us"
+            : "Create your account and start your journey with us"}
+        </p>
       </div>
 
-      {/* RIGHT */}
+      {/* RIGHT SIDE */}
       <div className="right">
-        <h1>{isLogin ? "Login to Jammy" : "Welcome to Jammy"}</h1>
+        <h2>{isLogin ? "Login" : "Sign Up"}</h2>
 
-        {/* FULL NAME – ONLY SIGNUP */}
-        {!isLogin && (
-          <div className="field">
-            <label>Full Name</label>
-            <input type="text" placeholder="John Doe" />
+        <form>
+          {!isLogin && (
+            <input type="text" placeholder="Full Name" />
+          )}
+
+          <input type="email" placeholder="Email Address" />
+
+          {/* PASSWORD FIELD */}
+          <div className="password-field">
+            <input
+              type={showPassword ? "text" : "password"}
+              placeholder="Password"
+            />
+            <span
+              className="eye-icon"
+              onClick={() => setShowPassword(!showPassword)}
+            >
+              {showPassword ? <FaEyeSlash /> : <FaEye />}
+            </span>
           </div>
-        )}
 
-        {/* EMAIL */}
-        <div className="field">
-          <label>Email</label>
-          <input type="email" placeholder="Enter your Email here" />
-        </div>
+          <button className="signup-btn">
+            {isLogin ? "Login" : "Create Account"}
+          </button>
 
-        {/* PASSWORD */}
-        <div className="field">
-          <label>Password</label>
-          <input type="password" placeholder="Enter your Password" />
-        </div>
+          <div className="or">or</div>
 
-        {/* BUTTON */}
-        <button className="primary-btn">
-          {isLogin ? "Login" : "Create Account"}
-        </button>
+          <button type="button" className="social-btn google">
+            <FcGoogle /> {isLogin ? "Login" : "Sign up"} with Google
+          </button>
 
-        {/* TOGGLE TEXT */}
-        <p className="login-text">
-          {isLogin ? "Don't have an account? " : "Already have an account? "}
+          <button type="button" className="social-btn github">
+            <FaGithub /> {isLogin ? "Login" : "Sign up"} with GitHub
+          </button>
+        </form>
+
+        <p className="switch">
+          {isLogin ? "Don't have an account?" : "Already have an account?"}
           <span onClick={() => setIsLogin(!isLogin)}>
-            {isLogin ? "Sign up" : "Log in"}
+            {isLogin ? " Sign Up" : " Login"}
           </span>
         </p>
-
-        {/* OR + SOCIAL ONLY SIGNUP */}
-        {!isLogin && (
-          <>
-            <div className="or">OR</div>
-            <div className="social">
-              <button className="social-btn">Sign up with Google</button>
-              <button className="social-btn">Sign up with GitHub</button>
-            </div>
-          </>
-        )}
       </div>
     </div>
   );
-}
+};
 
-export default Signup;
+export default LoginSignup;
